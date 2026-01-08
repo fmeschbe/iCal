@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICS Calendar Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📅 ICS Calendar Viewer</h1>
+            <p class="subtitle">View and explore your calendar events</p>
+        </header>
+
+        <button class="toggle-upload-btn" id="toggleUploadBtn" style="display: none;">
+            <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+            <span class="toggle-text">Load Different Calendar</span>
+        </button>
+
+        <div class="upload-section" id="uploadSection">
+            <div class="upload-box" id="uploadBox">
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p class="upload-text">Drop your ICS file here or click to browse</p>
+                <input type="file" id="fileInput" accept=".ics,.ical" hidden>
+                <button class="upload-btn" id="uploadBtn">Choose File</button>
+            </div>
+
+            <div class="divider">
+                <span class="divider-text">OR</span>
+            </div>
+
+            <div class="url-box">
+                <div class="url-input-group">
+                    <svg class="url-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    <input type="url" id="urlInput" placeholder="Enter ICS file URL (e.g., https://example.com/calendar.ics)" />
+                    <button class="load-url-btn" id="loadUrlBtn">Load from URL</button>
+                </div>
+                <p class="url-hint">Note: The URL must be publicly accessible and CORS-enabled</p>
+            </div>
+        </div>
+
+        <div class="controls" id="controls" style="display: none;">
+            <div class="filter-section">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search events...">
+                </div>
+                <div class="view-toggle">
+                    <button class="toggle-btn active" data-view="list">List View</button>
+                    <button class="toggle-btn" data-view="calendar">Calendar View</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats" id="stats" style="display: none;">
+            <div class="stat-card">
+                <div class="stat-value" id="totalEvents">0</div>
+                <div class="stat-label">Total Events</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="upcomingEvents">0</div>
+                <div class="stat-label">Upcoming</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="pastEvents">0</div>
+                <div class="stat-label">Past Events</div>
+            </div>
+        </div>
+
+        <div class="events-container" id="eventsContainer" style="display: none;">
+            <div class="events-header">
+                <h2 class="section-title">Events</h2>
+                <div class="selection-toolbar" id="selectionToolbar" style="display: none;">
+                    <button class="toolbar-btn" id="selectAllBtn">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 11 12 14 22 4"></polyline>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                        Select All
+                    </button>
+                    <button class="toolbar-btn" id="deselectAllBtn" style="display: none;">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        </svg>
+                        Deselect All
+                    </button>
+                    <button class="toolbar-btn export-btn" id="exportBtn" disabled>
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Export (<span id="exportCount">0</span>)
+                    </button>
+                    <button class="toolbar-btn delete-btn" id="deleteBtn" disabled>
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        Delete (<span id="deleteCount">0</span>)
+                    </button>
+                </div>
+            </div>
+            <div class="events-list" id="eventsList"></div>
+        </div>
+
+        <div class="calendar-container" id="calendarContainer" style="display: none;">
+            <div class="calendar-header">
+                <button class="nav-btn" id="prevMonth">❮</button>
+                <h2 class="month-year" id="monthYear"></h2>
+                <button class="nav-btn" id="nextMonth">❯</button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+
+        <div class="error-message" id="errorMessage" style="display: none;"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

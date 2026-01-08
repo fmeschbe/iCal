@@ -1,0 +1,106 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ICS Calendar Viewer//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sample Calendar
+X-WR-TIMEZONE:America/New_York
+
+BEGIN:VEVENT
+UID:event001@example.com
+DTSTAMP:20260108T120000Z
+DTSTART:20260115T140000
+DTEND:20260115T150000
+SUMMARY:Team Meeting
+DESCRIPTION:Weekly team sync-up to discuss project progress and upcoming tasks.
+LOCATION:Conference Room A
+ORGANIZER;CN=John Smith:mailto:john.smith@example.com
+STATUS:CONFIRMED
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event002@example.com
+DTSTAMP:20260108T120000Z
+DTSTART:20260120T100000
+DTEND:20260120T110000
+SUMMARY:Product Launch
+DESCRIPTION:Official product launch event with keynote presentation and demos.
+LOCATION:Main Auditorium
+ORGANIZER;CN=Sarah Johnson:mailto:sarah.j@example.com
+STATUS:CONFIRMED
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event003@example.com
+DTSTAMP:20260108T120000Z
+DTSTART:20260125T000000
+DTEND:20260125T235959
+SUMMARY:Company Anniversary
+DESCRIPTION:Celebrating 10 years of innovation and success!
+LOCATION:Company Headquarters
+ORGANIZER;CN=HR Department:mailto:hr@example.com
+STATUS:CONFIRMED
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event004@example.com
+DTSTAMP:20260108T120000Z
+DTSTART:20260210T090000
+DTEND:20260210T170000
+SUMMARY:Annual Conference
+DESCRIPTION:Join us for our annual tech conference featuring industry leaders\, workshops\, and networking opportunities.
+LOCATION:Convention Center\, Downtown
+ORGANIZER;CN=Events Team:mailto:events@example.com
+STATUS:CONFIRMED
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event005@example.com
+DTSTAMP:20260108T120000Z
+DTSTART:20260305T130000
+DTEND:20260305T143000
+SUMMARY:Client Presentation
+DESCRIPTION:Quarterly business review with key stakeholders.
+LOCATION:Virtual Meeting - Zoom
+ORGANIZER;CN=Account Manager:mailto:am@example.com
+STATUS:CONFIRMED
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event006@example.com
+DTSTAMP:20260108T120000Z
+DTSTART:20251220T180000
+DTEND:20251220T220000
+SUMMARY:Holiday Party (Past Event)
+DESCRIPTION:Annual holiday celebration with team and families.
+LOCATION:Grand Ballroom
+ORGANIZER;CN=Social Committee:mailto:social@example.com
+STATUS:CONFIRMED
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event007@example.com
+DTSTAMP:20260108T120000Z
+DTSTART:20260118T110000
+DTEND:20260118T120000
+SUMMARY:Code Review Session
+DESCRIPTION:Review pull requests and discuss code quality improvements.
+LOCATION:Dev Room
+ORGANIZER;CN=Tech Lead:mailto:tech.lead@example.com
+STATUS:CONFIRMED
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event008@example.com
+DTSTAMP:20260108T120000Z
+DTSTART:20260222T140000
+DTEND:20260222T160000
+SUMMARY:Training Workshop
+DESCRIPTION:Professional development workshop on modern web technologies.
+LOCATION:Training Center
+ORGANIZER;CN=Learning & Development:mailto:ld@example.com
+STATUS:CONFIRMED
+END:VEVENT
+
+END:VCALENDAR
+
